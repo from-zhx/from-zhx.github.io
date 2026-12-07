@@ -10,24 +10,25 @@
   <rights>All rights reserved 2026, from-zhx</rights>
   <subtitle>坚持到最后的胜利</subtitle>
   <title>云深不知处</title>
-  <updated>2026-12-07T16:20:26.617Z</updated>
+  <updated>2026-12-07T16:35:09.383Z</updated>
   <entry>
     <author>
       <name>from-zhx</name>
     </author>
     <category term="HackMyVM" scheme="https://from-zhx.github.io/tags/HackMyVM/"/>
     <content>
-      <![CDATA[<p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208002002525.png" alt="image-20261208002002525"></p><p>启动靶机</p><p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001938886.png" alt="image-20261208001938886"></p><p>先进行主机探测</p><p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001918167.png" alt="image-20261208001918167"></p><p>靶机ip为192.168.1.104，对其进行端口扫描</p><p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001859696.png" alt="image-20261208001859696"></p><p>开放的端口有ssh22、http80；先尝试访问192.168.1.104:80，得到</p><p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001836217.png" alt="image-20261208001836217"></p><p>页面和前端源码中并没有得到什么有用的信息，尝试目录扫描</p><p>dirsearch扫描结果</p><p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001819456.png" alt="image-20261208001819456"></p><p>dirb扫描结果</p><p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001758567.png" alt="image-20261208001758567"></p><p>两个目录扫描工具都没有扫出什么来；</p><p>转去尝试ssh，由于没有获取到什么有关密码的hint，所以先试试直接爆破root密码</p><p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001736161.png" alt="image-20261208001736161"></p><p>得到pass为simple，通过ssh进行连接</p><p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001715732.png" alt="image-20261208001715732"></p><p>成功以root身份连接靶机后，开始寻找flag</p><p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001652170.png" alt="image-20261208001652170"></p><p>然后提交HMVtyr543FG和HMV665sXzDS即可</p>]]>
+      <![CDATA[<p><img src="/images/HackMyVM-Gift/01.png" alt="image-20261208002002525"></p><p>启动靶机</p><p><img src="/images/HackMyVM-Gift/02.png" alt="image-20261208001938886"></p><p>先进行主机探测</p><p><img src="/images/HackMyVM-Gift/03.png" alt="image-20261208001918167"></p><p>靶机ip为192.168.1.104，对其进行端口扫描</p><p><img src="/images/HackMyVM-Gift/04.png" alt="image-20261208001859696"></p><p>开放的端口有ssh22、http80；先尝试访问192.168.1.104:80，得到</p><p><img src="/images/HackMyVM-Gift/05.png" alt="image-20261208001836217"></p><p>页面和前端源码中并没有得到什么有用的信息，尝试目录扫描</p><p>dirsearch扫描结果</p><p><img src="/images/HackMyVM-Gift/06.png" alt="image-20261208001819456"></p><p>dirb扫描结果</p><p><img src="/images/HackMyVM-Gift/07.png" alt="image-20261208001758567"></p><p>两个目录扫描工具都没有扫出什么来；</p><p>转去尝试ssh，由于没有获取到什么有关密码的hint，所以先试试直接爆破root密码</p><p><img src="/images/HackMyVM-Gift/08.png" alt="image-20261208001736161"></p><p>得到pass为simple，通过ssh进行连接</p><p><img src="/images/HackMyVM-Gift/09.png" alt="image-20261208001715732"></p><p>成功以root身份连接靶机后，开始寻找flag</p><p><img src="/images/HackMyVM-Gift/10.png" alt="image-20261208001652170"></p><p>然后提交HMVtyr543FG和HMV665sXzDS即可</p>]]>
     </content>
     <id>https://from-zhx.github.io/2026/12/07/HackMyVM-Gift/</id>
     <link href="https://from-zhx.github.io/2026/12/07/HackMyVM-Gift/"/>
     <published>2026-12-07T15:59:39.000Z</published>
     <summary>
-      <![CDATA[<p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208002002525.png" alt="image-20261208002002525"></p>
-<p>启动靶机]]>
+      <![CDATA[<p><img src="/images/HackMyVM-Gift/01.png" alt="image-20261208002002525"></p>
+<p>启动靶机</p>
+<p><img src="/images/HackMyVM-Gift/02.png" alt="im]]>
     </summary>
     <title>HackMyVM-Gift</title>
-    <updated>2026-12-07T16:20:26.617Z</updated>
+    <updated>2026-12-07T16:35:09.383Z</updated>
   </entry>
   <entry>
     <author>

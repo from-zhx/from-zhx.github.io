@@ -22,22 +22,22 @@
 <meta property="og:site_name" content="云深不知处">
 <meta property="og:description" content="启动靶机  先进行主机探测  靶机ip为192.168.1.104，对其进行端口扫描  开放的端口有ssh22、http80；先尝试访问192.168.1.104:80，得到  页面和前端源码中并没有得到什么有用的信息，尝试目录扫描 dirsearch扫描结果  dirb扫描结果  两个目录扫描工具都没有扫出什么来； 转去尝试ssh，由于没有获取到什么有关密码的hint，所以先试试直接爆破roo">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="c:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208002002525.png">
-<meta property="og:image" content="c:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001938886.png">
-<meta property="og:image" content="c:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001918167.png">
-<meta property="og:image" content="c:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001859696.png">
-<meta property="og:image" content="c:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001836217.png">
-<meta property="og:image" content="c:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001819456.png">
-<meta property="og:image" content="c:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001758567.png">
-<meta property="og:image" content="c:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001736161.png">
-<meta property="og:image" content="c:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001715732.png">
-<meta property="og:image" content="c:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001652170.png">
+<meta property="og:image" content="https://from-zhx.github.io/images/HackMyVM-Gift/01.png">
+<meta property="og:image" content="https://from-zhx.github.io/images/HackMyVM-Gift/02.png">
+<meta property="og:image" content="https://from-zhx.github.io/images/HackMyVM-Gift/03.png">
+<meta property="og:image" content="https://from-zhx.github.io/images/HackMyVM-Gift/04.png">
+<meta property="og:image" content="https://from-zhx.github.io/images/HackMyVM-Gift/05.png">
+<meta property="og:image" content="https://from-zhx.github.io/images/HackMyVM-Gift/06.png">
+<meta property="og:image" content="https://from-zhx.github.io/images/HackMyVM-Gift/07.png">
+<meta property="og:image" content="https://from-zhx.github.io/images/HackMyVM-Gift/08.png">
+<meta property="og:image" content="https://from-zhx.github.io/images/HackMyVM-Gift/09.png">
+<meta property="og:image" content="https://from-zhx.github.io/images/HackMyVM-Gift/10.png">
 <meta property="article:published_time" content="2026-12-07T15:59:39.000Z">
-<meta property="article:modified_time" content="2026-12-07T16:20:26.617Z">
+<meta property="article:modified_time" content="2026-12-07T16:35:09.383Z">
 <meta property="article:author" content="from-zhx">
 <meta property="article:tag" content="HackMyVM">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="c:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208002002525.png">
+<meta name="twitter:image" content="https://from-zhx.github.io/images/HackMyVM-Gift/01.png">
     <link rel="alternate" href="/atom.xml" title="云深不知处" type="application/atom+xml">
     <link rel="shortcut icon" href="/images/favicon.ico">
   
@@ -246,27 +246,27 @@
     <div class="hr-line"></div>
     
     <div class="e-content article-entry" itemprop="articleBody">
-        <p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208002002525.png" alt="image-20261208002002525"></p>
+        <p><img src="/images/HackMyVM-Gift/01.png" alt="image-20261208002002525"></p>
 <p>启动靶机</p>
-<p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001938886.png" alt="image-20261208001938886"></p>
+<p><img src="/images/HackMyVM-Gift/02.png" alt="image-20261208001938886"></p>
 <p>先进行主机探测</p>
-<p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001918167.png" alt="image-20261208001918167"></p>
+<p><img src="/images/HackMyVM-Gift/03.png" alt="image-20261208001918167"></p>
 <p>靶机ip为192.168.1.104，对其进行端口扫描</p>
-<p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001859696.png" alt="image-20261208001859696"></p>
+<p><img src="/images/HackMyVM-Gift/04.png" alt="image-20261208001859696"></p>
 <p>开放的端口有ssh22、http80；先尝试访问192.168.1.104:80，得到</p>
-<p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001836217.png" alt="image-20261208001836217"></p>
+<p><img src="/images/HackMyVM-Gift/05.png" alt="image-20261208001836217"></p>
 <p>页面和前端源码中并没有得到什么有用的信息，尝试目录扫描</p>
 <p>dirsearch扫描结果</p>
-<p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001819456.png" alt="image-20261208001819456"></p>
+<p><img src="/images/HackMyVM-Gift/06.png" alt="image-20261208001819456"></p>
 <p>dirb扫描结果</p>
-<p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001758567.png" alt="image-20261208001758567"></p>
+<p><img src="/images/HackMyVM-Gift/07.png" alt="image-20261208001758567"></p>
 <p>两个目录扫描工具都没有扫出什么来；</p>
 <p>转去尝试ssh，由于没有获取到什么有关密码的hint，所以先试试直接爆破root密码</p>
-<p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001736161.png" alt="image-20261208001736161"></p>
+<p><img src="/images/HackMyVM-Gift/08.png" alt="image-20261208001736161"></p>
 <p>得到pass为simple，通过ssh进行连接</p>
-<p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001715732.png" alt="image-20261208001715732"></p>
+<p><img src="/images/HackMyVM-Gift/09.png" alt="image-20261208001715732"></p>
 <p>成功以root身份连接靶机后，开始寻找flag</p>
-<p><img src="C:\Users\ropz\AppData\Roaming\Typora\typora-user-images\image-20261208001652170.png" alt="image-20261208001652170"></p>
+<p><img src="/images/HackMyVM-Gift/10.png" alt="image-20261208001652170"></p>
 <p>然后提交HMVtyr543FG和HMV665sXzDS即可</p>
 
     </div>
@@ -471,7 +471,7 @@
           description: "",
           stripContent: " 启动靶机  先进行主机探测  靶机ip为192.168.1.104，对其进行端口扫描  开放的端口有ssh22、http80；先尝试访问192.168.1.104:80，得到  页面和前端源码中并没有得到什么有用的信息，尝试目录扫描 dirsearch扫描结果  dirb扫描结果  两个目录扫描工具都没有扫出什么来； 转去尝试ssh，由于没有获取到什么有关密码的hint，所以先试试直接爆破root密码  得到pass为simple，通过ssh进行连接  成功以root身份连接靶机后，开始寻找f",
           date: "Mon Dec 07 2026 23:59:39 GMT+0800",
-          updated: "Tue Dec 08 2026 00:20:26 GMT+0800",
+          updated: "Tue Dec 08 2026 00:35:09 GMT+0800",
           cover: "/img/background1.jpg",
         };
       </script>
