@@ -158,7 +158,7 @@
 <div class="sidebar-state">
   <div class="sidebar-state-article">
     <div>文章</div>
-    <div class="sidebar-state-number">2</div>
+    <div class="sidebar-state-number">4</div>
   </div>
   <div class="sidebar-state-category">
     <div>分类</div>
@@ -166,7 +166,7 @@
   </div>
   <div class="sidebar-state-tag">
     <div>标签</div>
-    <div class="sidebar-state-number">3</div>
+    <div class="sidebar-state-number">4</div>
   </div>
 </div>
 <div class="sidebar-social" >
@@ -213,6 +213,102 @@
 </aside>
 
           <section id="main" aria-label="Main content">      <div class="post-wrapper">
+  <div class="post-wrap left" data-aos="fade-up">
+      <a class="post-link" href="/2026/12/08/TheHackersLabs-Fruits/" aria-label="TheHackersLabs-Fruits" title="TheHackersLabs-Fruits"></a>
+    <div class="post-cover left">
+        <img data-src="/img/background1.jpg" data-sizes="auto" alt="TheHackersLabs-Fruits" class="lazyload">
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2026-12-08</span>
+        <span><span class="icon-pencil"></span>245 字</span>
+        <span><span class="icon-clock"></span>1 分钟</span>
+      </div>
+      <h2 class="post-title">TheHackersLabs-Fruits</h2>
+      <article class="post-article">
+          
+启动靶机
+
+主机探测
+
+端口扫描
+
+http、ssh；尝试浏览器访问192.168.1.101
+
+输入内容
+
+输入任何内容跳转后的页面都是buscar.php，并且404无法访问；
+尝试目录扫描
+
+访问http://192.168.1.101/fruits.php
+
+发现是一个空白页面，这种页面可能存在有用的参数；使用工具进行参数fuzz
+
+有一个file参数可以用，curl看一下
+
+存在一个普通用户bananaman，可能在ssh上有用；
+继续fuzz尝试file参数能不能获取到其它系统文件
+
+看来就只能读取到passwd这一个文件了；
+前面获得一个普通用户名，可以先尝试对其进行密码爆破
+
+      </article>
+    </div>
+  </div>
+</div>
+      <div class="post-wrapper">
+  <div class="post-wrap right" data-aos="fade-up">
+      <a class="post-link" href="/2026/12/08/VulNyx-Network/" aria-label="VulNyx-Network" title="VulNyx-Network"></a>
+    <div class="post-cover right">
+        <img data-src="/img/background1.jpg" data-sizes="auto" alt="VulNyx-Network" class="lazyload">
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2026-12-08</span>
+        <span><span class="icon-pencil"></span>132 字</span>
+        <span><span class="icon-clock"></span>1 分钟</span>
+      </div>
+      <h2 class="post-title">VulNyx-Network</h2>
+      <article class="post-article">
+          
+启动靶机
+
+主机探测
+
+得到靶机IP：192.168.1.105，进行端口扫描
+
+再扫一下开放的端口
+
+80
+
+gobuster
+
+8080
+
+目录扫描
+
+2222
+
+直接nc连接，提示：输入一个IPv4地址以获取网络信息（例如：10.10.10.10）
+
+ipcalc命令的输出格式，可以通过;来进行命令注入
+
+反弹shell
+
+
+
+
+userFLAG：ed57ab104e04339fcc95e35865eb1e79
+提权
+
+可以无需root密码来执行ip命令；
+sudo &amp;#x2F;usr&amp;#x2F;bin&amp;#x2F;ip netns add foo
+sudo &amp;#x2F;usr&amp;#x2F
+      </article>
+    </div>
+  </div>
+</div>
+      <div class="post-wrapper">
   <div class="post-wrap left" data-aos="fade-up">
       <a class="post-link" href="/2026/12/07/HackMyVM-Gift/" aria-label="HackMyVM-Gift" title="HackMyVM-Gift"></a>
     <div class="post-cover left">
@@ -293,10 +389,10 @@ dirb扫描结果
       </div>
       <div>
         <span class="icon-brush"></span>
-        170
+        547
         &nbsp;|&nbsp;
         <span class="icon-coffee"></span>
-        00:02
+        00:04
       </div>
       <div>
         <span class="icon-eye"></span>
@@ -324,7 +420,7 @@ dirb扫描结果
 <div class="sidebar-state">
   <div class="sidebar-state-article">
     <div>文章</div>
-    <div class="sidebar-state-number">2</div>
+    <div class="sidebar-state-number">4</div>
   </div>
   <div class="sidebar-state-category">
     <div>分类</div>
@@ -332,7 +428,7 @@ dirb扫描结果
   </div>
   <div class="sidebar-state-tag">
     <div>标签</div>
-    <div class="sidebar-state-number">3</div>
+    <div class="sidebar-state-number">4</div>
   </div>
 </div>
 <div class="sidebar-social" >

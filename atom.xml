@@ -10,13 +10,50 @@
   <rights>All rights reserved 2026, from-zhx</rights>
   <subtitle>坚持到最后的胜利</subtitle>
   <title>云深不知处</title>
-  <updated>2026-12-08T04:18:53.612Z</updated>
+  <updated>2026-12-13T10:00:05.074Z</updated>
   <entry>
     <author>
       <name>from-zhx</name>
     </author>
-    <category term="HackMyVM" scheme="https://from-zhx.github.io/tags/HackMyVM/"/>
-    <category term="Linux" scheme="https://from-zhx.github.io/tags/Linux/"/>
+    <category term="TheHackersLabs-Linux" scheme="https://from-zhx.github.io/tags/TheHackersLabs-Linux/"/>
+    <content>
+      <![CDATA[<p><img src="/images/TheHackersLabs-Fruits/image-20261208205536209.png" alt="image-20261208205536209"></p><p>启动靶机</p><p><img src="/images/TheHackersLabs-Fruits/image-20261208205553645.png" alt="image-20261208205553645"></p><p>主机探测</p><p><img src="/images/TheHackersLabs-Fruits/image-20261208205620196.png" alt="image-20261208205620196"></p><p>端口扫描</p><p><img src="/images/TheHackersLabs-Fruits/image-20261208205726207.png" alt="image-20261208205726207"></p><p>http、ssh；尝试浏览器访问192.168.1.101</p><p><img src="/images/TheHackersLabs-Fruits/image-20261208210302972.png" alt="image-20261208210302972"></p><p>输入内容</p><p><img src="/images/TheHackersLabs-Fruits/image-20261208210334667.png" alt="image-20261208210334667"></p><p>输入任何内容跳转后的页面都是buscar.php，并且404无法访问；</p><p>尝试目录扫描</p><p><img src="/images/TheHackersLabs-Fruits/image-20261208215945563.png" alt="image-20261208215945563"></p><p>访问<a href="http://192.168.1.101/fruits.php">http://192.168.1.101/fruits.php</a></p><p><img src="/images/TheHackersLabs-Fruits/image-20261208220021049.png" alt="image-20261208220021049"></p><p>发现是一个空白页面，这种页面可能存在有用的参数；使用工具进行参数fuzz</p><p><img src="/images/TheHackersLabs-Fruits/image-20261208221811236.png" alt="image-20261208221811236"></p><p>有一个file参数可以用，curl看一下</p><p><img src="/images/TheHackersLabs-Fruits/image-20261208223743190.png" alt="image-20261208223743190"></p><p>存在一个普通用户bananaman，可能在ssh上有用；</p><p>继续fuzz尝试file参数能不能获取到其它系统文件</p><p><img src="/images/TheHackersLabs-Fruits/image-20261208225218711.png" alt="image-20261208225218711"></p><p>看来就只能读取到passwd这一个文件了；</p><p>前面获得一个普通用户名，可以先尝试对其进行密码爆破</p><p><img src="/images/TheHackersLabs-Fruits/image-20261208225802961.png" alt="image-20261208225802961"></p><p>得到密码celtic，去ssh登录</p><p><img src="/images/TheHackersLabs-Fruits/image-20261208225950196.png" alt="image-20261208225950196"></p><p>先得到了userFLAG：482c811da5d5b4bc6d497ffa98491e38；</p><p>接着尝试提权</p><p><img src="/images/TheHackersLabs-Fruits/image-20261208230106515.png" alt="image-20261208230106515"></p><p>可以看到当前的普通用户可以不输入密码以root权限来运行find命令：sudo find . -exec &#x2F;bin&#x2F;sh ; -quit</p><p><img src="/images/TheHackersLabs-Fruits/image-20261208231404897.png" alt="image-20261208231404897"></p><p>rootFLAG：21232f297a57a5a743894a0e4a801fc3</p>]]>
+    </content>
+    <id>https://from-zhx.github.io/2026/12/08/TheHackersLabs-Fruits/</id>
+    <link href="https://from-zhx.github.io/2026/12/08/TheHackersLabs-Fruits/"/>
+    <published>2026-12-08T12:54:21.000Z</published>
+    <summary>
+      <![CDATA[<p><img src="/images/TheHackersLabs-Fruits/image-20261208205536209.png" alt="image-20261208205536209"></p>
+<p>启动靶机</p>
+<p><img src="/images/]]>
+    </summary>
+    <title>TheHackersLabs-Fruits</title>
+    <updated>2026-12-13T10:00:05.074Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>from-zhx</name>
+    </author>
+    <category term="VulNyx-Linux" scheme="https://from-zhx.github.io/tags/VulNyx-Linux/"/>
+    <content>
+      <![CDATA[<p><img src="/images/VulNyx-Network/image-20261208182411259.png" alt="image-20261208182411259"></p><p>启动靶机</p><p><img src="/images/VulNyx-Network/image-20261208182434761.png" alt="image-20261208182434761"></p><p>主机探测</p><p><img src="/images/VulNyx-Network/image-20261208182450842.png" alt="image-20261208182450842"></p><p>得到靶机IP：192.168.1.105，进行端口扫描</p><p><img src="/images/VulNyx-Network/image-20261213165201412.png" alt="image-20261213165201412"></p><p>再扫一下开放的端口</p><p><img src="/images/VulNyx-Network/image-20261213165522817.png" alt="image-20261213165522817"></p><p>80</p><p><img src="/images/VulNyx-Network/image-20261213170036185.png" alt="image-20261213170036185"></p><p>gobuster</p><p><img src="/images/VulNyx-Network/image-20261213170850794.png" alt="image-20261213170850794"></p><p>8080</p><p><img src="/images/VulNyx-Network/image-20261213170924744.png" alt="image-20261213170924744"></p><p>目录扫描</p><p><img src="/images/VulNyx-Network/image-20261213171513598.png" alt="image-20261213171513598"></p><p>2222</p><p><img src="/images/VulNyx-Network/image-20261213171907539.png" alt="image-20261213171907539"></p><p>直接nc连接，提示：输入一个IPv4地址以获取网络信息（例如：10.10.10.10）</p><p><img src="/images/VulNyx-Network/image-20261213171948634.png" alt="image-20261213171948634"></p><p>ipcalc命令的输出格式，可以通过;来进行命令注入</p><p><img src="/images/VulNyx-Network/image-20261213172609943.png" alt="image-20261213172609943"></p><p>反弹shell</p><p><img src="/images/VulNyx-Network/image-20261213173545191.png" alt="image-20261213173545191"></p><p><img src="/images/VulNyx-Network/image-20261213173822593.png" alt="image-20261213173822593"></p><p><img src="/images/VulNyx-Network/image-20261213173935222.png" alt="image-20261213173935222"></p><p><img src="/images/VulNyx-Network/image-20261213174011595.png" alt="image-20261213174011595"></p><p>userFLAG：ed57ab104e04339fcc95e35865eb1e79</p><p>提权</p><p><img src="/images/VulNyx-Network/image-20261213174042510.png" alt="image-20261213174042510"></p><p>可以无需root密码来执行ip命令；</p><p>sudo &#x2F;usr&#x2F;bin&#x2F;ip netns add foo</p><p>sudo &#x2F;usr&#x2F;bin&#x2F;ip netns exec foo &#x2F;bin&#x2F;sh</p><p><img src="/images/VulNyx-Network/image-20261213174819940.png" alt="image-20261213174819940"></p><p>rootFLAG：6881d504c6a19cd5d15dddfc9745e026</p>]]>
+    </content>
+    <id>https://from-zhx.github.io/2026/12/08/VulNyx-Network/</id>
+    <link href="https://from-zhx.github.io/2026/12/08/VulNyx-Network/"/>
+    <published>2026-12-08T10:22:46.000Z</published>
+    <summary>
+      <![CDATA[<p><img src="/images/VulNyx-Network/image-20261208182411259.png" alt="image-20261208182411259"></p>
+<p>启动靶机</p>
+<p><img src="/images/VulNyx-]]>
+    </summary>
+    <title>VulNyx-Network</title>
+    <updated>2026-12-13T10:00:05.122Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>from-zhx</name>
+    </author>
+    <category term="HackMyVM-Linux" scheme="https://from-zhx.github.io/tags/HackMyVM-Linux/"/>
     <content>
       <![CDATA[<p><img src="/images/HackMyVM-Gift/01.png" alt="image-20261208002002525"></p><p>启动靶机</p><p><img src="/images/HackMyVM-Gift/02.png" alt="image-20261208001938886"></p><p>先进行主机探测</p><p><img src="/images/HackMyVM-Gift/03.png" alt="image-20261208001918167"></p><p>靶机ip为192.168.1.104，对其进行端口扫描</p><p><img src="/images/HackMyVM-Gift/04.png" alt="image-20261208001859696"></p><p>开放的端口有ssh22、http80；先尝试访问192.168.1.104:80，得到</p><p><img src="/images/HackMyVM-Gift/05.png" alt="image-20261208001836217"></p><p>页面和前端源码中并没有得到什么有用的信息，尝试目录扫描</p><p>dirsearch扫描结果</p><p><img src="/images/HackMyVM-Gift/06.png" alt="image-20261208001819456"></p><p>dirb扫描结果</p><p><img src="/images/HackMyVM-Gift/07.png" alt="image-20261208001758567"></p><p>两个目录扫描工具都没有扫出什么来；</p><p>转去尝试ssh，由于没有获取到什么有关密码的hint，所以先试试直接爆破root密码</p><p><img src="/images/HackMyVM-Gift/08.png" alt="image-20261208001736161"></p><p>得到pass为simple，通过ssh进行连接</p><p><img src="/images/HackMyVM-Gift/09.png" alt="image-20261208001715732"></p><p>成功以root身份连接靶机后，开始寻找flag</p><p><img src="/images/HackMyVM-Gift/10.png" alt="image-20261208001652170"></p><p>然后提交HMVtyr543FG和HMV665sXzDS即可</p>]]>
     </content>
@@ -29,7 +66,7 @@
 <p><img src="/images/HackMyVM-Gift/02.png" alt="im]]>
     </summary>
     <title>HackMyVM-Gift</title>
-    <updated>2026-12-08T04:18:53.612Z</updated>
+    <updated>2026-12-08T12:54:57.034Z</updated>
   </entry>
   <entry>
     <author>
