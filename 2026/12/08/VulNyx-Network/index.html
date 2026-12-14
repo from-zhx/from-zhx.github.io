@@ -15,12 +15,12 @@
     
 <link rel="stylesheet" href="/css/loader.css">
 
-    <meta name="description" content="启动靶机  主机探测  得到靶机IP：192.168.1.105，进行端口扫描  再扫一下开放的端口  80  gobuster  8080  目录扫描  2222  直接nc连接，提示：输入一个IPv4地址以获取网络信息（例如：10.10.10.10）  ipcalc命令的输出格式，可以通过;来进行命令注入  反弹shell     userFLAG：ed57ab104e04339fcc95e">
+    <meta name="description" content="启动靶机  主机探测  得到靶机IP：192.168.1.105，进行端口扫描  再扫一下开放的端口  80 gobuster  8080 目录扫描  2222 直接nc连接，提示：输入一个IPv4地址以获取网络信息（例如：10.10.10.10）  ipcalc命令的输出格式，可以通过;来进行命令注入  反弹shell    userFLAG：ed57ab104e04339fcc95e3586">
 <meta property="og:type" content="article">
 <meta property="og:title" content="VulNyx-Network">
 <meta property="og:url" content="https://from-zhx.github.io/2026/12/08/VulNyx-Network/index.html">
 <meta property="og:site_name" content="云深不知处">
-<meta property="og:description" content="启动靶机  主机探测  得到靶机IP：192.168.1.105，进行端口扫描  再扫一下开放的端口  80  gobuster  8080  目录扫描  2222  直接nc连接，提示：输入一个IPv4地址以获取网络信息（例如：10.10.10.10）  ipcalc命令的输出格式，可以通过;来进行命令注入  反弹shell     userFLAG：ed57ab104e04339fcc95e">
+<meta property="og:description" content="启动靶机  主机探测  得到靶机IP：192.168.1.105，进行端口扫描  再扫一下开放的端口  80 gobuster  8080 目录扫描  2222 直接nc连接，提示：输入一个IPv4地址以获取网络信息（例如：10.10.10.10）  ipcalc命令的输出格式，可以通过;来进行命令注入  反弹shell    userFLAG：ed57ab104e04339fcc95e3586">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://from-zhx.github.io/images/VulNyx-Network/image-20261208182411259.png">
 <meta property="og:image" content="https://from-zhx.github.io/images/VulNyx-Network/image-20261208182434761.png">
@@ -41,7 +41,7 @@
 <meta property="og:image" content="https://from-zhx.github.io/images/VulNyx-Network/image-20261213174042510.png">
 <meta property="og:image" content="https://from-zhx.github.io/images/VulNyx-Network/image-20261213174819940.png">
 <meta property="article:published_time" content="2026-12-08T10:22:46.000Z">
-<meta property="article:modified_time" content="2026-12-13T10:00:05.122Z">
+<meta property="article:modified_time" content="2026-12-14T06:20:41.135Z">
 <meta property="article:author" content="from-zhx">
 <meta property="article:tag" content="VulNyx-Linux">
 <meta name="twitter:card" content="summary">
@@ -170,7 +170,7 @@
     <div class="sidebar-wrap" data-aos="fade-up">
           <div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
 <div class="sidebar-toc-wrapper toc-div-class" >
-    
+    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#80"><span class="toc-number">1.</span> <span class="toc-text">80</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#8080"><span class="toc-number">2.</span> <span class="toc-text">8080</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#2222"><span class="toc-number">3.</span> <span class="toc-text">2222</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%8F%8D%E5%BC%B9shell"><span class="toc-number">4.</span> <span class="toc-text">反弹shell</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%8F%90%E6%9D%83"><span class="toc-number">5.</span> <span class="toc-text">提权</span></a></li></ol>
 </div>
 </div>
           <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
@@ -181,7 +181,7 @@
 <div class="sidebar-state">
   <div class="sidebar-state-article">
     <div>文章</div>
-    <div class="sidebar-state-number">4</div>
+    <div class="sidebar-state-number">5</div>
   </div>
   <div class="sidebar-state-category">
     <div>分类</div>
@@ -245,7 +245,7 @@
       <div class="article-date">
   <span class="article-date-link icon-calendar" data-aos="zoom-in">
     <time datetime="2026-12-08T10:22:46.000Z" itemprop="datePublished">2026-12-08</time>
-    <time style="display: none;" id="post-update-time">2026-12-13</time>
+    <time style="display: none;" id="post-update-time">2026-12-14</time>
   </span>
 </div>
 
@@ -263,28 +263,23 @@
 <p><img src="/images/VulNyx-Network/image-20261213165201412.png" alt="image-20261213165201412"></p>
 <p>再扫一下开放的端口</p>
 <p><img src="/images/VulNyx-Network/image-20261213165522817.png" alt="image-20261213165522817"></p>
-<p>80</p>
-<p><img src="/images/VulNyx-Network/image-20261213170036185.png" alt="image-20261213170036185"></p>
+<h1 id="80"><a href="#80" class="headerlink" title="80"></a>80</h1><p><img src="/images/VulNyx-Network/image-20261213170036185.png" alt="image-20261213170036185"></p>
 <p>gobuster</p>
 <p><img src="/images/VulNyx-Network/image-20261213170850794.png" alt="image-20261213170850794"></p>
-<p>8080</p>
-<p><img src="/images/VulNyx-Network/image-20261213170924744.png" alt="image-20261213170924744"></p>
+<h1 id="8080"><a href="#8080" class="headerlink" title="8080"></a>8080</h1><p><img src="/images/VulNyx-Network/image-20261213170924744.png" alt="image-20261213170924744"></p>
 <p>目录扫描</p>
 <p><img src="/images/VulNyx-Network/image-20261213171513598.png" alt="image-20261213171513598"></p>
-<p>2222</p>
-<p><img src="/images/VulNyx-Network/image-20261213171907539.png" alt="image-20261213171907539"></p>
+<h1 id="2222"><a href="#2222" class="headerlink" title="2222"></a>2222</h1><p><img src="/images/VulNyx-Network/image-20261213171907539.png" alt="image-20261213171907539"></p>
 <p>直接nc连接，提示：输入一个IPv4地址以获取网络信息（例如：10.10.10.10）</p>
 <p><img src="/images/VulNyx-Network/image-20261213171948634.png" alt="image-20261213171948634"></p>
 <p>ipcalc命令的输出格式，可以通过;来进行命令注入</p>
 <p><img src="/images/VulNyx-Network/image-20261213172609943.png" alt="image-20261213172609943"></p>
-<p>反弹shell</p>
-<p><img src="/images/VulNyx-Network/image-20261213173545191.png" alt="image-20261213173545191"></p>
+<h1 id="反弹shell"><a href="#反弹shell" class="headerlink" title="反弹shell"></a>反弹shell</h1><p><img src="/images/VulNyx-Network/image-20261213173545191.png" alt="image-20261213173545191"></p>
 <p><img src="/images/VulNyx-Network/image-20261213173822593.png" alt="image-20261213173822593"></p>
 <p><img src="/images/VulNyx-Network/image-20261213173935222.png" alt="image-20261213173935222"></p>
 <p><img src="/images/VulNyx-Network/image-20261213174011595.png" alt="image-20261213174011595"></p>
 <p>userFLAG：ed57ab104e04339fcc95e35865eb1e79</p>
-<p>提权</p>
-<p><img src="/images/VulNyx-Network/image-20261213174042510.png" alt="image-20261213174042510"></p>
+<h1 id="提权"><a href="#提权" class="headerlink" title="提权"></a>提权</h1><p><img src="/images/VulNyx-Network/image-20261213174042510.png" alt="image-20261213174042510"></p>
 <p>可以无需root密码来执行ip命令；</p>
 <p>sudo &#x2F;usr&#x2F;bin&#x2F;ip netns add foo</p>
 <p>sudo &#x2F;usr&#x2F;bin&#x2F;ip netns exec foo &#x2F;bin&#x2F;sh</p>
@@ -339,10 +334,10 @@
       </div>
       <div>
         <span class="icon-brush"></span>
-        547
+        816
         &nbsp;|&nbsp;
         <span class="icon-coffee"></span>
-        00:04
+        00:06
       </div>
       <div>
         <span class="icon-eye"></span>
@@ -364,7 +359,7 @@
   <div class="sidebar-wrap">
         <div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
 <div class="sidebar-toc-wrapper toc-div-class" >
-    
+    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#80"><span class="toc-number">1.</span> <span class="toc-text">80</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#8080"><span class="toc-number">2.</span> <span class="toc-text">8080</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#2222"><span class="toc-number">3.</span> <span class="toc-text">2222</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%8F%8D%E5%BC%B9shell"><span class="toc-number">4.</span> <span class="toc-text">反弹shell</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%8F%90%E6%9D%83"><span class="toc-number">5.</span> <span class="toc-text">提权</span></a></li></ol>
 </div>
 </div>
         <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
@@ -375,7 +370,7 @@
 <div class="sidebar-state">
   <div class="sidebar-state-article">
     <div>文章</div>
-    <div class="sidebar-state-number">4</div>
+    <div class="sidebar-state-number">5</div>
   </div>
   <div class="sidebar-state-category">
     <div>分类</div>
@@ -499,9 +494,9 @@
           url: "https://from-zhx.github.io/2026/12/08/VulNyx-Network/",
           excerpt: "",
           description: "",
-          stripContent: " 启动靶机  主机探测  得到靶机IP：192.168.1.105，进行端口扫描  再扫一下开放的端口  80  gobuster  8080  目录扫描  2222  直接nc连接，提示：输入一个IPv4地址以获取网络信息（例如：10.10.10.10）  ipcalc命令的输出格式，可以通过;来进行命令注入  反弹shell     userFLAG：ed57ab104e04339fcc95e35865eb1e79 提权  可以无需root密码来执行ip命令； sudo &amp;#x2F;usr&amp;",
+          stripContent: " 启动靶机  主机探测  得到靶机IP：192.168.1.105，进行端口扫描  再扫一下开放的端口  80 gobuster  8080 目录扫描  2222 直接nc连接，提示：输入一个IPv4地址以获取网络信息（例如：10.10.10.10）  ipcalc命令的输出格式，可以通过;来进行命令注入  反弹shell    userFLAG：ed57ab104e04339fcc95e35865eb1e79 提权 可以无需root密码来执行ip命令； sudo &amp;#x2F;usr&amp;#x2F;",
           date: "Tue Dec 08 2026 18:22:46 GMT+0800",
-          updated: "Sun Dec 13 2026 18:00:05 GMT+0800",
+          updated: "Mon Dec 14 2026 14:20:41 GMT+0800",
           cover: "/img/background1.jpg",
         };
       </script>

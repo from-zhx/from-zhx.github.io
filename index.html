@@ -158,7 +158,7 @@
 <div class="sidebar-state">
   <div class="sidebar-state-article">
     <div>文章</div>
-    <div class="sidebar-state-number">4</div>
+    <div class="sidebar-state-number">5</div>
   </div>
   <div class="sidebar-state-category">
     <div>分类</div>
@@ -214,14 +214,60 @@
 
           <section id="main" aria-label="Main content">      <div class="post-wrapper">
   <div class="post-wrap left" data-aos="fade-up">
-      <a class="post-link" href="/2026/12/08/TheHackersLabs-Fruits/" aria-label="TheHackersLabs-Fruits" title="TheHackersLabs-Fruits"></a>
+      <a class="post-link" href="/2026/12/13/TheHackersLabs-Mortadela/" aria-label="TheHackersLabs-Mortadela" title="TheHackersLabs-Mortadela"></a>
     <div class="post-cover left">
+        <img data-src="/img/background1.jpg" data-sizes="auto" alt="TheHackersLabs-Mortadela" class="lazyload">
+    </div>
+    <div class="post-info">
+      <div class="post-meta">
+        <span><span class="icon-calendar"></span>2026-12-13</span>
+        <span><span class="icon-pencil"></span>319 字</span>
+        <span><span class="icon-clock"></span>2 分钟</span>
+      </div>
+      <h2 class="post-title">TheHackersLabs-Mortadela</h2>
+      <article class="post-article">
+          
+start
+
+主机探测
+
+端口扫描
+
+开放端口
+
+80
+gobuster
+
+存在一个cms：wordpress；
+wpscan –url http://192.168.1.101/wordpress/ –enumerate u
+
+枚举出一个用户：mortadela
+3306
+爆破得到mysql的root密码：cassandra；去登录
+
+
+得到mortadela用户的密码：Juanikokukunero8；ssh连接
+
+
+userFLAG：sajferoifgvpcnsorvn
+提权
+sudo用不了了
+
+在&amp;#x2F;opt目录中发现一个muyconfidencial.zip文件，尝试解压但
+      </article>
+    </div>
+  </div>
+</div>
+      <div class="post-wrapper">
+  <div class="post-wrap right" data-aos="fade-up">
+      <a class="post-link" href="/2026/12/08/TheHackersLabs-Fruits/" aria-label="TheHackersLabs-Fruits" title="TheHackersLabs-Fruits"></a>
+    <div class="post-cover right">
         <img data-src="/img/background1.jpg" data-sizes="auto" alt="TheHackersLabs-Fruits" class="lazyload">
     </div>
     <div class="post-info">
       <div class="post-meta">
         <span><span class="icon-calendar"></span>2026-12-08</span>
-        <span><span class="icon-pencil"></span>245 字</span>
+        <span><span class="icon-pencil"></span>223 字</span>
         <span><span class="icon-clock"></span>1 分钟</span>
       </div>
       <h2 class="post-title">TheHackersLabs-Fruits</h2>
@@ -233,16 +279,16 @@
 
 端口扫描
 
-http、ssh；尝试浏览器访问192.168.1.101
-
+http、ssh；
+80
 输入内容
 
 输入任何内容跳转后的页面都是buscar.php，并且404无法访问；
-尝试目录扫描
+目录扫描
 
-访问http://192.168.1.101/fruits.php
-
-发现是一个空白页面，这种页面可能存在有用的参数；使用工具进行参数fuzz
+访问fruits.php
+发现是一个空白页面，这种页面可能存在有用的参数；
+使用工具进行参数fuzz
 
 有一个file参数可以用，curl看一下
 
@@ -252,14 +298,17 @@ http、ssh；尝试浏览器访问192.168.1.101
 看来就只能读取到passwd这一个文件了；
 前面获得一个普通用户名，可以先尝试对其进行密码爆破
 
+得到密码celtic；
+ssh登录
+先得到了userFLAG：482c811da
       </article>
     </div>
   </div>
 </div>
       <div class="post-wrapper">
-  <div class="post-wrap right" data-aos="fade-up">
+  <div class="post-wrap left" data-aos="fade-up">
       <a class="post-link" href="/2026/12/08/VulNyx-Network/" aria-label="VulNyx-Network" title="VulNyx-Network"></a>
-    <div class="post-cover right">
+    <div class="post-cover left">
         <img data-src="/img/background1.jpg" data-sizes="auto" alt="VulNyx-Network" class="lazyload">
     </div>
     <div class="post-info">
@@ -280,15 +329,12 @@ http、ssh；尝试浏览器访问192.168.1.101
 再扫一下开放的端口
 
 80
-
 gobuster
 
 8080
-
 目录扫描
 
 2222
-
 直接nc连接，提示：输入一个IPv4地址以获取网络信息（例如：10.10.10.10）
 
 ipcalc命令的输出格式，可以通过;来进行命令注入
@@ -297,27 +343,25 @@ ipcalc命令的输出格式，可以通过;来进行命令注入
 
 
 
-
 userFLAG：ed57ab104e04339fcc95e35865eb1e79
 提权
-
 可以无需root密码来执行ip命令；
 sudo &amp;#x2F;usr&amp;#x2F;bin&amp;#x2F;ip netns add foo
-sudo &amp;#x2F;usr&amp;#x2F
+sudo &amp;#x2F;usr&amp;#x2F;bin&amp;
       </article>
     </div>
   </div>
 </div>
       <div class="post-wrapper">
-  <div class="post-wrap left" data-aos="fade-up">
+  <div class="post-wrap right" data-aos="fade-up">
       <a class="post-link" href="/2026/12/07/HackMyVM-Gift/" aria-label="HackMyVM-Gift" title="HackMyVM-Gift"></a>
-    <div class="post-cover left">
+    <div class="post-cover right">
         <img data-src="/img/background1.jpg" data-sizes="auto" alt="HackMyVM-Gift" class="lazyload">
     </div>
     <div class="post-info">
       <div class="post-meta">
         <span><span class="icon-calendar"></span>2026-12-07</span>
-        <span><span class="icon-pencil"></span>168 字</span>
+        <span><span class="icon-pencil"></span>140 字</span>
         <span><span class="icon-clock"></span>1 分钟</span>
       </div>
       <h2 class="post-title">HackMyVM-Gift</h2>
@@ -329,30 +373,31 @@ sudo &amp;#x2F;usr&amp;#x2F
 
 靶机ip为192.168.1.104，对其进行端口扫描
 
-开放的端口有ssh22、http80；先尝试访问192.168.1.104:80，得到
-
+开放的端口有ssh22、http80；
+80
 页面和前端源码中并没有得到什么有用的信息，尝试目录扫描
-dirsearch扫描结果
+dirsearch
 
-dirb扫描结果
+dirb
 
-两个目录扫描工具都没有扫出什么来；
-转去尝试ssh，由于没有获取到什么有关密码的hint，所以先试试直接爆破root密码
+两个目录扫描工具都没有扫出什么来
+22由于没有获取到什么有关密码的hint，所以先试试直接爆破root密码
 
 得到pass为simple，通过ssh进行连接
 
 成功以root身份连接靶机后，开始寻找flag
 
-然后提交HMVtyr543FG和HMV665sXzDS即可
+userFLAG：HMV665sXzDS
+rootFLAG：HMVtyr543FG
 
       </article>
     </div>
   </div>
 </div>
       <div class="post-wrapper">
-  <div class="post-wrap right" data-aos="fade-up">
+  <div class="post-wrap left" data-aos="fade-up">
       <a class="post-link" href="/2026/10/01/main-zhx/" aria-label="First" title="First"></a>
-    <div class="post-cover right">
+    <div class="post-cover left">
         <img data-src="/img/background1.jpg" data-sizes="auto" alt="First" class="lazyload">
     </div>
     <div class="post-info">
@@ -389,10 +434,10 @@ dirb扫描结果
       </div>
       <div>
         <span class="icon-brush"></span>
-        547
+        816
         &nbsp;|&nbsp;
         <span class="icon-coffee"></span>
-        00:04
+        00:06
       </div>
       <div>
         <span class="icon-eye"></span>
@@ -420,7 +465,7 @@ dirb扫描结果
 <div class="sidebar-state">
   <div class="sidebar-state-article">
     <div>文章</div>
-    <div class="sidebar-state-number">4</div>
+    <div class="sidebar-state-number">5</div>
   </div>
   <div class="sidebar-state-category">
     <div>分类</div>

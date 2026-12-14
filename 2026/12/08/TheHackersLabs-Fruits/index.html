@@ -15,12 +15,12 @@
     
 <link rel="stylesheet" href="/css/loader.css">
 
-    <meta name="description" content="启动靶机  主机探测  端口扫描  http、ssh；尝试浏览器访问192.168.1.101  输入内容  输入任何内容跳转后的页面都是buscar.php，并且404无法访问； 尝试目录扫描  访问http:&#x2F;&#x2F;192.168.1.101&#x2F;fruits.php  发现是一个空白页面，这种页面可能存在有用的参数；使用工具进行参数fuzz  有一个file参数可以用，curl看一下  存在一个普">
+    <meta name="description" content="启动靶机  主机探测  端口扫描  http、ssh； 80 输入内容  输入任何内容跳转后的页面都是buscar.php，并且404无法访问； 目录扫描  访问fruits.php 发现是一个空白页面，这种页面可能存在有用的参数； 使用工具进行参数fuzz  有一个file参数可以用，curl看一下  存在一个普通用户bananaman，可能在ssh上有用； 继续fuzz尝试file参数能不能">
 <meta property="og:type" content="article">
 <meta property="og:title" content="TheHackersLabs-Fruits">
 <meta property="og:url" content="https://from-zhx.github.io/2026/12/08/TheHackersLabs-Fruits/index.html">
 <meta property="og:site_name" content="云深不知处">
-<meta property="og:description" content="启动靶机  主机探测  端口扫描  http、ssh；尝试浏览器访问192.168.1.101  输入内容  输入任何内容跳转后的页面都是buscar.php，并且404无法访问； 尝试目录扫描  访问http:&#x2F;&#x2F;192.168.1.101&#x2F;fruits.php  发现是一个空白页面，这种页面可能存在有用的参数；使用工具进行参数fuzz  有一个file参数可以用，curl看一下  存在一个普">
+<meta property="og:description" content="启动靶机  主机探测  端口扫描  http、ssh； 80 输入内容  输入任何内容跳转后的页面都是buscar.php，并且404无法访问； 目录扫描  访问fruits.php 发现是一个空白页面，这种页面可能存在有用的参数； 使用工具进行参数fuzz  有一个file参数可以用，curl看一下  存在一个普通用户bananaman，可能在ssh上有用； 继续fuzz尝试file参数能不能">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://from-zhx.github.io/images/TheHackersLabs-Fruits/image-20261208205536209.png">
 <meta property="og:image" content="https://from-zhx.github.io/images/TheHackersLabs-Fruits/image-20261208205553645.png">
@@ -38,9 +38,9 @@
 <meta property="og:image" content="https://from-zhx.github.io/images/TheHackersLabs-Fruits/image-20261208230106515.png">
 <meta property="og:image" content="https://from-zhx.github.io/images/TheHackersLabs-Fruits/image-20261208231404897.png">
 <meta property="article:published_time" content="2026-12-08T12:54:21.000Z">
-<meta property="article:modified_time" content="2026-12-13T10:00:05.074Z">
+<meta property="article:modified_time" content="2026-12-14T07:04:12.233Z">
 <meta property="article:author" content="from-zhx">
-<meta property="article:tag" content="TheHackersLabs-Linux">
+<meta property="article:tag" content="TheHackersLabs-categories-Web">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://from-zhx.github.io/images/TheHackersLabs-Fruits/image-20261208205536209.png">
     <link rel="alternate" href="/atom.xml" title="云深不知处" type="application/atom+xml">
@@ -167,7 +167,7 @@
     <div class="sidebar-wrap" data-aos="fade-up">
           <div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
 <div class="sidebar-toc-wrapper toc-div-class" >
-    
+    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#80"><span class="toc-number">1.</span> <span class="toc-text">80</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%AE%BF%E9%97%AEfruits-php"><span class="toc-number">2.</span> <span class="toc-text">访问fruits.php</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#ssh%E7%99%BB%E5%BD%95"><span class="toc-number">3.</span> <span class="toc-text">ssh登录</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%8F%90%E6%9D%83"><span class="toc-number">4.</span> <span class="toc-text">提权</span></a></li></ol>
 </div>
 </div>
           <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
@@ -178,7 +178,7 @@
 <div class="sidebar-state">
   <div class="sidebar-state-article">
     <div>文章</div>
-    <div class="sidebar-state-number">4</div>
+    <div class="sidebar-state-number">5</div>
   </div>
   <div class="sidebar-state-category">
     <div>分类</div>
@@ -242,7 +242,7 @@
       <div class="article-date">
   <span class="article-date-link icon-calendar" data-aos="zoom-in">
     <time datetime="2026-12-08T12:54:21.000Z" itemprop="datePublished">2026-12-08</time>
-    <time style="display: none;" id="post-update-time">2026-12-13</time>
+    <time style="display: none;" id="post-update-time">2026-12-14</time>
   </span>
 </div>
 
@@ -258,16 +258,16 @@
 <p><img src="/images/TheHackersLabs-Fruits/image-20261208205620196.png" alt="image-20261208205620196"></p>
 <p>端口扫描</p>
 <p><img src="/images/TheHackersLabs-Fruits/image-20261208205726207.png" alt="image-20261208205726207"></p>
-<p>http、ssh；尝试浏览器访问192.168.1.101</p>
-<p><img src="/images/TheHackersLabs-Fruits/image-20261208210302972.png" alt="image-20261208210302972"></p>
+<p>http、ssh；</p>
+<h1 id="80"><a href="#80" class="headerlink" title="80"></a>80</h1><p><img src="/images/TheHackersLabs-Fruits/image-20261208210302972.png" alt="image-20261208210302972"></p>
 <p>输入内容</p>
 <p><img src="/images/TheHackersLabs-Fruits/image-20261208210334667.png" alt="image-20261208210334667"></p>
 <p>输入任何内容跳转后的页面都是buscar.php，并且404无法访问；</p>
-<p>尝试目录扫描</p>
+<p>目录扫描</p>
 <p><img src="/images/TheHackersLabs-Fruits/image-20261208215945563.png" alt="image-20261208215945563"></p>
-<p>访问<a target="_blank" rel="noopener" href="http://192.168.1.101/fruits.php">http://192.168.1.101/fruits.php</a></p>
-<p><img src="/images/TheHackersLabs-Fruits/image-20261208220021049.png" alt="image-20261208220021049"></p>
-<p>发现是一个空白页面，这种页面可能存在有用的参数；使用工具进行参数fuzz</p>
+<h1 id="访问fruits-php"><a href="#访问fruits-php" class="headerlink" title="访问fruits.php"></a>访问fruits.php</h1><p><img src="/images/TheHackersLabs-Fruits/image-20261208220021049.png" alt="image-20261208220021049"></p>
+<p>发现是一个空白页面，这种页面可能存在有用的参数；</p>
+<p>使用工具进行参数fuzz</p>
 <p><img src="/images/TheHackersLabs-Fruits/image-20261208221811236.png" alt="image-20261208221811236"></p>
 <p>有一个file参数可以用，curl看一下</p>
 <p><img src="/images/TheHackersLabs-Fruits/image-20261208223743190.png" alt="image-20261208223743190"></p>
@@ -277,11 +277,10 @@
 <p>看来就只能读取到passwd这一个文件了；</p>
 <p>前面获得一个普通用户名，可以先尝试对其进行密码爆破</p>
 <p><img src="/images/TheHackersLabs-Fruits/image-20261208225802961.png" alt="image-20261208225802961"></p>
-<p>得到密码celtic，去ssh登录</p>
-<p><img src="/images/TheHackersLabs-Fruits/image-20261208225950196.png" alt="image-20261208225950196"></p>
+<p>得到密码celtic；</p>
+<h1 id="ssh登录"><a href="#ssh登录" class="headerlink" title="ssh登录"></a>ssh登录</h1><p><img src="/images/TheHackersLabs-Fruits/image-20261208225950196.png" alt="image-20261208225950196"></p>
 <p>先得到了userFLAG：482c811da5d5b4bc6d497ffa98491e38；</p>
-<p>接着尝试提权</p>
-<p><img src="/images/TheHackersLabs-Fruits/image-20261208230106515.png" alt="image-20261208230106515"></p>
+<h1 id="提权"><a href="#提权" class="headerlink" title="提权"></a>提权</h1><p><img src="/images/TheHackersLabs-Fruits/image-20261208230106515.png" alt="image-20261208230106515"></p>
 <p>可以看到当前的普通用户可以不输入密码以root权限来运行find命令：sudo find . -exec &#x2F;bin&#x2F;sh ; -quit</p>
 <p><img src="/images/TheHackersLabs-Fruits/image-20261208231404897.png" alt="image-20261208231404897"></p>
 <p>rootFLAG：21232f297a57a5a743894a0e4a801fc3</p>
@@ -289,11 +288,19 @@
     </div>
     <footer class="article-footer">
       
-        <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item" data-aos="zoom-in"><a class="article-tag-list-link" href="/tags/TheHackersLabs-Linux/" rel="tag" title="TheHackersLabs-Linux">TheHackersLabs-Linux</a></li></ul>
+        <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item" data-aos="zoom-in"><a class="article-tag-list-link" href="/tags/TheHackersLabs-categories-Web/" rel="tag" title="TheHackersLabs-categories-Web">TheHackersLabs-categories-Web</a></li></ul>
 
     </footer>
   </div>
     <nav id="article-nav" aria-label="Article navigation" data-aos="fade-up">
+      <div class="article-nav-link-wrap left">
+          <img data-src="/img/background1.jpg" data-sizes="auto" alt="TheHackersLabs-Mortadela" class="lazyload">
+        <a href="/2026/12/13/TheHackersLabs-Mortadela/" aria-label="前一篇: TheHackersLabs-Mortadela" title="前一篇: TheHackersLabs-Mortadela"></a>
+        <div class="article-nav-caption">前一篇</div>
+        <h3 class="article-nav-title">
+            TheHackersLabs-Mortadela
+        </h3>
+      </div>
     <div class="article-nav-link-wrap right">
         <img data-src="/img/background1.jpg" data-sizes="auto" alt="VulNyx-Network" class="lazyload">
       <a href="/2026/12/08/VulNyx-Network/" aria-label="后一篇: VulNyx-Network"  title="后一篇: VulNyx-Network"></a>
@@ -326,10 +333,10 @@
       </div>
       <div>
         <span class="icon-brush"></span>
-        547
+        816
         &nbsp;|&nbsp;
         <span class="icon-coffee"></span>
-        00:04
+        00:06
       </div>
       <div>
         <span class="icon-eye"></span>
@@ -351,7 +358,7 @@
   <div class="sidebar-wrap">
         <div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
 <div class="sidebar-toc-wrapper toc-div-class" >
-    
+    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#80"><span class="toc-number">1.</span> <span class="toc-text">80</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%AE%BF%E9%97%AEfruits-php"><span class="toc-number">2.</span> <span class="toc-text">访问fruits.php</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#ssh%E7%99%BB%E5%BD%95"><span class="toc-number">3.</span> <span class="toc-text">ssh登录</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%8F%90%E6%9D%83"><span class="toc-number">4.</span> <span class="toc-text">提权</span></a></li></ol>
 </div>
 </div>
         <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
@@ -362,7 +369,7 @@
 <div class="sidebar-state">
   <div class="sidebar-state-article">
     <div>文章</div>
-    <div class="sidebar-state-number">4</div>
+    <div class="sidebar-state-number">5</div>
   </div>
   <div class="sidebar-state-category">
     <div>分类</div>
@@ -486,9 +493,9 @@
           url: "https://from-zhx.github.io/2026/12/08/TheHackersLabs-Fruits/",
           excerpt: "",
           description: "",
-          stripContent: " 启动靶机  主机探测  端口扫描  http、ssh；尝试浏览器访问192.168.1.101  输入内容  输入任何内容跳转后的页面都是buscar.php，并且404无法访问； 尝试目录扫描  访问http://192.168.1.101/fruits.php  发现是一个空白页面，这种页面可能存在有用的参数；使用工具进行参数fuzz  有一个file参数可以用，curl看一下  存在一个普通用户bananaman，可能在ssh上有用； 继续fuzz尝试file参数能不能获取到其它系统文件",
+          stripContent: " 启动靶机  主机探测  端口扫描  http、ssh； 80 输入内容  输入任何内容跳转后的页面都是buscar.php，并且404无法访问； 目录扫描  访问fruits.php 发现是一个空白页面，这种页面可能存在有用的参数； 使用工具进行参数fuzz  有一个file参数可以用，curl看一下  存在一个普通用户bananaman，可能在ssh上有用； 继续fuzz尝试file参数能不能获取到其它系统文件  看来就只能读取到passwd这一个文件了； 前面获得一个普通用户名，可以先尝试",
           date: "Tue Dec 08 2026 20:54:21 GMT+0800",
-          updated: "Sun Dec 13 2026 18:00:05 GMT+0800",
+          updated: "Mon Dec 14 2026 15:04:12 GMT+0800",
           cover: "/img/background1.jpg",
         };
       </script>

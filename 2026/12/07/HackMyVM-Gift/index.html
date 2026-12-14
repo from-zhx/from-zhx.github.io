@@ -15,12 +15,12 @@
     
 <link rel="stylesheet" href="/css/loader.css">
 
-    <meta name="description" content="启动靶机  先进行主机探测  靶机ip为192.168.1.104，对其进行端口扫描  开放的端口有ssh22、http80；先尝试访问192.168.1.104:80，得到  页面和前端源码中并没有得到什么有用的信息，尝试目录扫描 dirsearch扫描结果  dirb扫描结果  两个目录扫描工具都没有扫出什么来； 转去尝试ssh，由于没有获取到什么有关密码的hint，所以先试试直接爆破roo">
+    <meta name="description" content="启动靶机  先进行主机探测  靶机ip为192.168.1.104，对其进行端口扫描  开放的端口有ssh22、http80； 80 页面和前端源码中并没有得到什么有用的信息，尝试目录扫描 dirsearch  dirb  两个目录扫描工具都没有扫出什么来 22由于没有获取到什么有关密码的hint，所以先试试直接爆破root密码  得到pass为simple，通过ssh进行连接  成功以root">
 <meta property="og:type" content="article">
 <meta property="og:title" content="HackMyVM-Gift">
 <meta property="og:url" content="https://from-zhx.github.io/2026/12/07/HackMyVM-Gift/index.html">
 <meta property="og:site_name" content="云深不知处">
-<meta property="og:description" content="启动靶机  先进行主机探测  靶机ip为192.168.1.104，对其进行端口扫描  开放的端口有ssh22、http80；先尝试访问192.168.1.104:80，得到  页面和前端源码中并没有得到什么有用的信息，尝试目录扫描 dirsearch扫描结果  dirb扫描结果  两个目录扫描工具都没有扫出什么来； 转去尝试ssh，由于没有获取到什么有关密码的hint，所以先试试直接爆破roo">
+<meta property="og:description" content="启动靶机  先进行主机探测  靶机ip为192.168.1.104，对其进行端口扫描  开放的端口有ssh22、http80； 80 页面和前端源码中并没有得到什么有用的信息，尝试目录扫描 dirsearch  dirb  两个目录扫描工具都没有扫出什么来 22由于没有获取到什么有关密码的hint，所以先试试直接爆破root密码  得到pass为simple，通过ssh进行连接  成功以root">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://from-zhx.github.io/images/HackMyVM-Gift/01.png">
 <meta property="og:image" content="https://from-zhx.github.io/images/HackMyVM-Gift/02.png">
@@ -33,7 +33,7 @@
 <meta property="og:image" content="https://from-zhx.github.io/images/HackMyVM-Gift/09.png">
 <meta property="og:image" content="https://from-zhx.github.io/images/HackMyVM-Gift/10.png">
 <meta property="article:published_time" content="2026-12-07T15:59:39.000Z">
-<meta property="article:modified_time" content="2026-12-08T12:54:57.034Z">
+<meta property="article:modified_time" content="2026-12-14T07:07:58.960Z">
 <meta property="article:author" content="from-zhx">
 <meta property="article:tag" content="HackMyVM-Linux">
 <meta name="twitter:card" content="summary">
@@ -162,7 +162,7 @@
     <div class="sidebar-wrap" data-aos="fade-up">
           <div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
 <div class="sidebar-toc-wrapper toc-div-class" >
-    
+    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#80"><span class="toc-number">1.</span> <span class="toc-text">80</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#22"><span class="toc-number">2.</span> <span class="toc-text">22</span></a></li></ol>
 </div>
 </div>
           <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
@@ -173,7 +173,7 @@
 <div class="sidebar-state">
   <div class="sidebar-state-article">
     <div>文章</div>
-    <div class="sidebar-state-number">4</div>
+    <div class="sidebar-state-number">5</div>
   </div>
   <div class="sidebar-state-category">
     <div>分类</div>
@@ -237,7 +237,7 @@
       <div class="article-date">
   <span class="article-date-link icon-calendar" data-aos="zoom-in">
     <time datetime="2026-12-07T15:59:39.000Z" itemprop="datePublished">2026-12-07</time>
-    <time style="display: none;" id="post-update-time">2026-12-08</time>
+    <time style="display: none;" id="post-update-time">2026-12-14</time>
   </span>
 </div>
 
@@ -253,21 +253,22 @@
 <p><img src="/images/HackMyVM-Gift/03.png" alt="image-20261208001918167"></p>
 <p>靶机ip为192.168.1.104，对其进行端口扫描</p>
 <p><img src="/images/HackMyVM-Gift/04.png" alt="image-20261208001859696"></p>
-<p>开放的端口有ssh22、http80；先尝试访问192.168.1.104:80，得到</p>
-<p><img src="/images/HackMyVM-Gift/05.png" alt="image-20261208001836217"></p>
+<p>开放的端口有ssh22、http80；</p>
+<h1 id="80"><a href="#80" class="headerlink" title="80"></a>80</h1><p><img src="/images/HackMyVM-Gift/05.png" alt="image-20261208001836217"></p>
 <p>页面和前端源码中并没有得到什么有用的信息，尝试目录扫描</p>
-<p>dirsearch扫描结果</p>
+<p>dirsearch</p>
 <p><img src="/images/HackMyVM-Gift/06.png" alt="image-20261208001819456"></p>
-<p>dirb扫描结果</p>
+<p>dirb</p>
 <p><img src="/images/HackMyVM-Gift/07.png" alt="image-20261208001758567"></p>
-<p>两个目录扫描工具都没有扫出什么来；</p>
-<p>转去尝试ssh，由于没有获取到什么有关密码的hint，所以先试试直接爆破root密码</p>
+<p>两个目录扫描工具都没有扫出什么来</p>
+<h1 id="22"><a href="#22" class="headerlink" title="22"></a>22</h1><p>由于没有获取到什么有关密码的hint，所以先试试直接爆破root密码</p>
 <p><img src="/images/HackMyVM-Gift/08.png" alt="image-20261208001736161"></p>
 <p>得到pass为simple，通过ssh进行连接</p>
 <p><img src="/images/HackMyVM-Gift/09.png" alt="image-20261208001715732"></p>
 <p>成功以root身份连接靶机后，开始寻找flag</p>
 <p><img src="/images/HackMyVM-Gift/10.png" alt="image-20261208001652170"></p>
-<p>然后提交HMVtyr543FG和HMV665sXzDS即可</p>
+<p>userFLAG：HMV665sXzDS</p>
+<p>rootFLAG：HMVtyr543FG</p>
 
     </div>
     <footer class="article-footer">
@@ -317,10 +318,10 @@
       </div>
       <div>
         <span class="icon-brush"></span>
-        547
+        816
         &nbsp;|&nbsp;
         <span class="icon-coffee"></span>
-        00:04
+        00:06
       </div>
       <div>
         <span class="icon-eye"></span>
@@ -342,7 +343,7 @@
   <div class="sidebar-wrap">
         <div class="sidebar-toc-sidebar"><h3 class="toc-title">文章目录</h3>
 <div class="sidebar-toc-wrapper toc-div-class" >
-    
+    <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#80"><span class="toc-number">1.</span> <span class="toc-text">80</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#22"><span class="toc-number">2.</span> <span class="toc-text">22</span></a></li></ol>
 </div>
 </div>
         <div class="sidebar-common-sidebar hidden"><div class="sidebar-author">
@@ -353,7 +354,7 @@
 <div class="sidebar-state">
   <div class="sidebar-state-article">
     <div>文章</div>
-    <div class="sidebar-state-number">4</div>
+    <div class="sidebar-state-number">5</div>
   </div>
   <div class="sidebar-state-category">
     <div>分类</div>
@@ -477,9 +478,9 @@
           url: "https://from-zhx.github.io/2026/12/07/HackMyVM-Gift/",
           excerpt: "",
           description: "",
-          stripContent: " 启动靶机  先进行主机探测  靶机ip为192.168.1.104，对其进行端口扫描  开放的端口有ssh22、http80；先尝试访问192.168.1.104:80，得到  页面和前端源码中并没有得到什么有用的信息，尝试目录扫描 dirsearch扫描结果  dirb扫描结果  两个目录扫描工具都没有扫出什么来； 转去尝试ssh，由于没有获取到什么有关密码的hint，所以先试试直接爆破root密码  得到pass为simple，通过ssh进行连接  成功以root身份连接靶机后，开始寻找f",
+          stripContent: " 启动靶机  先进行主机探测  靶机ip为192.168.1.104，对其进行端口扫描  开放的端口有ssh22、http80； 80 页面和前端源码中并没有得到什么有用的信息，尝试目录扫描 dirsearch  dirb  两个目录扫描工具都没有扫出什么来 22由于没有获取到什么有关密码的hint，所以先试试直接爆破root密码  得到pass为simple，通过ssh进行连接  成功以root身份连接靶机后，开始寻找flag  userFLAG：HMV665sXzDS rootFLAG：HM",
           date: "Mon Dec 07 2026 23:59:39 GMT+0800",
-          updated: "Tue Dec 08 2026 20:54:57 GMT+0800",
+          updated: "Mon Dec 14 2026 15:07:58 GMT+0800",
           cover: "/img/background1.jpg",
         };
       </script>
